@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Your Health Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f0f9ff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #e67e22;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav h1 {
+            font-size: 28px;
+            color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            color: #e67e22;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #334155;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            background-color: #10b981;
+            color: #ffffff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+            transition: background-color 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: #059669;
+        }
+
+        /* Services Grid */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card.blue {
+            border-left-color: #e67e22;
+        }
+
+        .service-card.green {
+            border-left-color: #10b981;
+        }
+
+        .service-card.cyan {
+            border-left-color: #06b6d4;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-top: 0;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card.blue h3 {
+            color: #e67e22;
+        }
+
+        .service-card.green h3 {
+            color: #10b981;
+        }
+
+        .service-card.cyan h3 {
+            color: #06b6d4;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Emergency Section */
+        .emergency {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 60px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .emergency h3 {
+            color: #e67e22;
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .emergency p {
+            color: #64748b;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .emergency a {
+            background-color: #ef4444;
+            color: #ffffff;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .emergency a:hover {
+            background-color: #dc2626;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #e67e22;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 40px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        footer p:last-child {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            main {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <h1>⚕️ MediCare</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWFsbHZzNzN2eGN6enE2ZHZ1OTBweG94ajBtODJ1YTh4aHZ4a3RnYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlLycFTbCLrtGYE/giphy.gif" alt="Medical Animation">
+            <h2>Your Health, Our Priority</h2>
+            <p>Professional medical care with compassion and excellence</p>
+            <button>Book Appointment</button>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="services">
+            <!-- Service 1 -->
+            <div class="service-card blue">
+                <div class="service-icon">🩺</div>
+                <h3>Expert Consultation</h3>
+                <p>Connect with experienced doctors for professional medical advice and treatment plans tailored to your needs.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card green">
+                <div class="service-icon">❤️</div>
+                <h3>Heart Care</h3>
+                <p>Comprehensive cardiac care and monitoring for your heart health and overall wellness with modern facilities.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card cyan">
+                <div class="service-icon">💊</div>
+                <h3>Medications</h3>
+                <p>Easy prescription management and home delivery of your essential medications with quick service.</p>
+            </div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section class="emergency">
+            <h3>24/7 Emergency Services</h3>
+            <p>Our dedicated team is available round the clock to provide immediate medical assistance when you need it most. Don't hesitate to reach out.</p>
+            <a href="tel:911">Emergency: 911</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 MediCare Health Services. All rights reserved.</p>
+        <p>Your trusted healthcare partner</p>
+    </footer>
+</body>
+</html>
